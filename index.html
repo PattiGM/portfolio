@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio creativo de Patricia Garrido: diseño gráfico, producción audiovisual y comunicación visual.">
+    <meta name="author" content="Patricia Garrido">
+    <meta name="keywords" content="diseño gráfico, portfolio, audiovisual, branding, Patricia Garrido">
+    <meta name="theme-color" content="#ff99cc">
+
+    <meta property="og:title" content="Portfolio Creativo | Patricia Garrido">
+    <meta property="og:description" content="Diseño gráfico, audiovisual y branding con estilo y personalidad.">
+    <meta property="og:image" content="URL_DE_TU_IMAGEN_DE_PORTADA.jpg"> // Reemplaza con la URL de tu imagen de portada
+    <meta property="og:url" content="https://pattigm.github.io/portfolio">
+    <meta property="og:type" content="website">
+
+    <title>Mi Portfolio Creativo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<!-- Main Portfolio Page -->
+<section id="mainPage">
+    <!-- Hero Section -->
+    <header class="hero">
+        <main class="container">
+            <h1>MI PORTFOLIO</h1>
+            <p>Diseño, vídeo y desarrollo web con pasión y creatividad</p>
+        </main>
+    </header>
+
+    <!-- Videos Section -->
+    <section class="section">
+        <section class="container">
+            <h2 class="section-title">Vídeos (YouTube)</h2>
+            <section class="video-grid" id="videoGrid">
+                <ul class="video-card">
+                    <li>
+                        <iframe name="one" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                        <span class="video-info"></span>
+                    </li>
+                </ul>
+                <ul class="video-card">
+                    <li>
+                        <iframe name="two" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                        <span class="video-info"></span>
+                    </li>
+                </ul>
+                <ul class="video-card">
+                    <li>
+                        <iframe name="three" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                        <span class="video-info"></span>
+                    </li>
+                </ul>
+                <ul class="video-card">
+                    <li>
+                        <iframe name="four" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                        <span class="video-info"></span>
+                    </li>
+                </ul>
+                <ul class="video-card">
+                    <li>
+                        <iframe name="five" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                        <span class="video-info"></span>
+                    </li>
+                </ul>
+                <ul class="video-card">
+                    <li>
+                        <iframe name="six" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                        <span class="video-info"></span>
+                    </li>
+                </ul>
+                <ul class="video-card hidden" data-more>
+                    <li>
+                        <iframe name="seven" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                        <span class="video-info"></span>
+                    </li>
+                </ul>
+                <ul class="video-card hidden" data-more>
+                    <li>
+                        <iframe name="eight" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                        <span class="video-info"></span>
+                    </li>
+                </ul>
+            </section>
+
+            <button class="btn btn-center" id="videoMoreBtn">Ver más vídeos</button>
+
+        </section>
+    </section>
+
+    <!-- Design Gallery Section -->
+    <section class="section">
+        <section class="container">
+            <h2 class="section-title">Diseños Visuales</h2>
+            <section class="design-grid" id="designGrid">
+                <ul class="design-card" onclick="showDesign(1)">
+                    <li>
+                    <img src="https://placehold.co/300x240/0B5E45/F4C2C2?text=Branding+Moderno" alt="Diseño 1">
+                    <article class="design-info">
+                        <h3>Branding Moderno</h3>
+                    </article>
+                    </li>
+                </ul>
+                <div class="design-card" onclick="showDesign(2)">
+                    <img src="https://placehold.co/300x240/0B5E45/F4C2C2?text=Poster+Creativo" alt="Diseño 2">
+                    <div class="design-info">
+                        <h3>Poster Creativo</h3>
+                    </div>
+                </div>
+                <div class="design-card" onclick="showDesign(3)">
+                    <img src="https://placehold.co/300x240/0B5E45/F4C2C2?text=App+Movil" alt="Diseño 3">
+                    <div class="design-info">
+                        <h3>Interfaz de App Móvil</h3>
+                    </div>
+                </div>
+                <div class="design-card" onclick="showDesign(4)">
+                    <img src="https://placehold.co/300x240/0B5E45/F4C2C2?text=Ilustracion" alt="Diseño 4">
+                    <div class="design-info">
+                        <h3>Ilustración Digital</h3>
+                    </div>
+                </div>
+                <div class="design-card" onclick="showDesign(5)">
+                    <img src="https://placehold.co/300x240/0B5E45/F4C2C2?text=Packaging" alt="Diseño 5">
+                    <div class="design-info">
+                        <h3>Packaging de Producto</h3>
+                    </div>
+                </div>
+                <div class="design-card" onclick="showDesign(6)">
+                    <img src="https://placehold.co/300x240/0B5E45/F4C2C2?text=Redes+Sociales" alt="Diseño 6">
+                    <div class="design-info">
+                        <h3>Gráficos para Redes</h3>
+                    </div>
+                </div>
+                <div class="design-card hidden" data-more onclick="showDesign(7)">
+                    <img src="https://placehold.co/300x240/0B5E45/F4C2C2?text=Web+Design" alt="Diseño 7">
+                    <div class="design-info">
+                        <h3>Diseño Web Moderno</h3>
+                    </div>
+                </div>
+                <div class="design-card hidden" data-more onclick="showDesign(8)">
+                    <img src="https://placehold.co/300x240/0B5E45/F4C2C2?text=Logos" alt="Diseño 8">
+                    <div class="design-info">
+                        <h3>Colección de Logos</h3>
+                    </div>
+                </div>
+            </section>
+            <button class="btn btn-center" id="designMoreBtn">Ver más diseños</button>
+        </section>
+    </section>
+
+    <!-- Tools & Skills Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Mis Herramientas</h2>
+            <div class="tools-grid">
+                <div class="tool-item">
+                    <div class="tool-header">
+                        <div class="tool-logo">🎨</div>
+                        <span class="tool-name">Illustrator</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="50"></div>
+                    </div>
+                    <div class="progress-text">50%</div>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-header">
+                        <div class="tool-logo">🎬</div>
+                        <span class="tool-name">Premiere</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="50"></div>
+                    </div>
+                    <div class="progress-text">50%</div>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-header">
+                        <div class="tool-logo">🖼️</div>
+                        <span class="tool-name">Photoshop</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="40"></div>
+                    </div>
+                    <div class="progress-text">40%</div>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-header">
+                        <div class="tool-logo">📊</div>
+                        <span class="tool-name">Microsoft Office</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="40"></div>
+                    </div>
+                    <div class="progress-text">40%</div>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-header">
+                        <div class="tool-logo">📄</div>
+                        <span class="tool-name">InDesign</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="30"></div>
+                    </div>
+                    <div class="progress-text">30%</div>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-header">
+                        <div class="tool-logo">✨</div>
+                        <span class="tool-name">After Effects</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="30"></div>
+                    </div>
+                    <div class="progress-text">30%</div>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-header">
+                        <div class="tool-logo">🌐</div>
+                        <span class="tool-name">HTML</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="10"></div>
+                    </div>
+                    <div class="progress-text">10%</div>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-header">
+                        <div class="tool-logo">🎭</div>
+                        <span class="tool-name">Canva</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="10"></div>
+                    </div>
+                    <div class="progress-text">10%</div>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-header">
+                        <div class="tool-logo">🎨</div>
+                        <span class="tool-name">CSS</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="6"></div>
+                    </div>
+                    <div class="progress-text">6%</div>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-header">
+                        <div class="tool-logo">⚡</div>
+                        <span class="tool-name">JavaScript</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="5"></div>
+                    </div>
+                    <div class="progress-text">5%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Languages Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Formación e Idiomas</h2>
+
+            <div class="education-languages-grid">
+                <!-- Formación Column -->
+                <div class="education-section">
+                    <div class="education-card">
+                        <div class="education-header">
+                            <div>
+                                <h3 class="education-title">Máster en Desarrollo Full Stack Developer</h3>
+                            </div>
+                            <span class="badge badge-current">Actual</span>
+                        </div>
+                        <p class="education-institution">The Power (Online)</p>
+                        <p class="education-date">Julio 2025 - Presente</p>
+
+                        <button class="expand-btn" id="masterExpandBtn">
+                            <span id="masterExpandText">Ver detalles del máster ▼</span>
+                        </button>
+
+                        <div class="master-details" id="masterDetails">
+                            <div class="detail-section">
+                                <h4>Puntuación Actual</h4>
+                                <p>En progreso - Actualizando conforme avanzo en el programa</p>
+                            </div>
+
+                            <div class="detail-section">
+                                <h4>Herramientas Aprendidas</h4>
+                                <div class="tags">
+                                    <span class="tag">JavaScript</span>
+                                    <span class="tag">HTML</span>
+                                    <span class="tag">CSS</span>
+                                </div>
+                            </div>
+
+                            <div class="detail-section">
+                                <h4>Especialidades del Máster</h4>
+                                <div class="tags">
+                                    <span class="tag">IA Developer</span>
+                                    <span class="tag">Tecnologías Web Avanzadas</span>
+                                    <span class="tag">UX Engineer</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="education-card">
+                        <div class="education-header">
+                            <div>
+                                <h3 class="education-title">Técnico Profesional en Diseño con Adobe</h3>
+                            </div>
+                        </div>
+                        <p class="education-institution">Euroinnova Business School (Online)</p>
+                        <p class="education-date">Mayo - Junio 2018</p>
+                    </div>
+
+                    <div class="education-card">
+                        <div class="education-header">
+                            <div>
+                                <h3 class="education-title">Grado en Publicidad y RRPP</h3>
+                            </div>
+                        </div>
+                        <p class="education-institution">Universidad de Alicante</p>
+                        <p class="education-date">2012 - 2017</p>
+                    </div>
+                </div>
+
+                <!-- Idiomas Column -->
+                <div class="languages-section">
+                    <div class="language-item">
+                        <div class="language-name">Español</div>
+                        <span class="language-level">Nativo</span>
+                    </div>
+                    <div class="language-item">
+                        <div class="language-name">Valenciano</div>
+                        <span class="language-level">Básico</span>
+                    </div>
+                    <div class="language-item">
+                        <div class="language-name">Inglés</div>
+                        <span class="language-level">Básico</span>
+                    </div>
+                </div>
+<!--                <section id="idiomas">-->
+<!--                    <h2>Idiomas</h2>-->
+<!--                    <ul class="lista-idiomas">-->
+<!--                        <li>-->
+<!--                            <span class="idioma-nombre">Español</span>-->
+<!--                            <span class="idioma-nivel">Nativo</span>-->
+<!--                        </li>-->
+<!--                        <li>-->
+<!--                            <span class="idioma-nombre">Valenciano</span>-->
+<!--                            <span class="idioma-nivel">B2 - Avanzado</span>-->
+<!--                        </li>-->
+<!--                        <li>-->
+<!--                            <span class="idioma-nombre">Inglés</span>-->
+<!--                            <span class="idioma-nivel">A2 - Básico</span>-->
+<!--                        </li>-->
+<!--                    </ul>-->
+<!--                </section>-->
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Sobre Mí & Contacto</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>Quién Soy</h3>
+                    <p>Soy un creativo apasionado por el diseño gráfico, la edición de vídeo y el desarrollo web. Con
+                        experiencia en publicidad y RRPP, combino creatividad y estrategia para crear contenido visual
+                        impactante.</p>
+                    <p>Actualmente estoy ampliando mis habilidades en desarrollo Full Stack, fusionando diseño y
+                        tecnología para crear experiencias digitales completas.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Contacto</h3>
+                    <div class="contact-links">
+                        <a href="mailto:tu@email.com" class="contact-link">
+                            <svg class="contact-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <span>tu@email.com</span>
+                        </a>
+                        <a href="https://linkedin.com/in/tu-perfil" class="contact-link" target="_blank">
+                            <svg class="contact-icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://instagram.com/tu-usuario" class="contact-link" target="_blank">
+                            <svg class="contact-icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.584.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="https://youtube.com/@tu-canal" class="contact-link" target="_blank">
+                            <svg class="contact-icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+                            </svg>
+                            <span>YouTube</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Patricia Garrido Mi Portfolio Creativo. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</section>
+
+<!-- Design Detail Pages -->
+<div id="designPage1" class="design-detail-page">
+    <div class="design-detail-header">
+        <div class="container">
+            <a href="#" onclick="showMain(); return false;" class="back-btn">← Volver al inicio</a>
+            <h1>Branding Moderno</h1>
+        </div>
+    </div>
+    <div class="container">
+        <div class="design-detail-content">
+            <div class="design-description">
+                <h2>Descripción del Proyecto</h2>
+                <p>Este proyecto de branding moderno combina elementos minimalistas con una paleta de colores vibrante.
+                    El objetivo era crear una identidad visual que transmitiera innovación y profesionalismo.</p>
+                <p>Se desarrolló un sistema completo de identidad corporativa incluyendo logotipo, tipografía, colores
+                    corporativos y aplicaciones en diferentes medios.</p>
+                <p>El resultado es una marca fresca, memorable y versátil que funciona perfectamente tanto en medios
+                    digitales como impresos.</p>
+            </div>
+            <div class="design-images">
+                <img src="https://placehold.co/600x400/0B5E45/F4C2C2?text=Branding+Principal" alt="Branding 1">
+                <img src="https://placehold.co/600x400/0B5E45/F4C2C2?text=Aplicaciones" alt="Branding 2">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="designPage2" class="design-detail-page">
+    <div class="design-detail-header">
+        <div class="container">
+            <a href="#" onclick="showMain(); return false;" class="back-btn">← Volver al inicio</a>
+            <h1>Poster Creativo</h1>
+        </div>
+    </div>
+    <div class="container">
+        <div class="design-detail-content">
+            <div class="design-description">
+                <h2>Descripción del Proyecto</h2>
+                <p>Diseño de poster creativo para evento cultural. La composición juega con formas geométricas y
+                    tipografía experimental para crear un impacto visual fuerte.</p>
+                <p>Se utilizaron técnicas de diseño moderno combinando elementos digitales y texturas orgánicas para
+                    lograr un equilibrio entre lo contemporáneo y lo artesanal.</p>
+            </div>
+            <div class="design-images">
+                <img src="https://placehold.co/600x800/0B5E45/F4C2C2?text=Poster+Final" alt="Poster">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="designPage3" class="design-detail-page">
+    <div class="design-detail-header">
+        <div class="container">
+            <a href="#" onclick="showMain(); return false;" class="back-btn">← Volver al inicio</a>
+            <h1>Interfaz de App Móvil</h1>
+        </div>
+    </div>
+    <div class="container">
+        <div class="design-detail-content">
+            <div class="design-description">
+                <h2>Descripción del Proyecto</h2>
+                <p>Diseño de interfaz para aplicación móvil enfocada en la experiencia de usuario. Se priorizó la
+                    usabilidad y la navegación intuitiva.</p>
+                <p>El diseño incluye pantallas principales, flujos de usuario y sistema de componentes reutilizables
+                    siguiendo las mejores prácticas de UI/UX.</p>
+            </div>
+            <div class="design-images">
+                <img src="https://placehold.co/400x800/0B5E45/F4C2C2?text=Pantalla+1" alt="App 1">
+                <img src="https://placehold.co/400x800/0B5E45/F4C2C2?text=Pantalla+2" alt="App 2">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="designPage4" class="design-detail-page">
+    <div class="design-detail-header">
+        <div class="container">
+            <a href="#" onclick="showMain(); return false;" class="back-btn">← Volver al inicio</a>
+            <h1>Ilustración Digital</h1>
+        </div>
+    </div>
+    <div class="container">
+        <div class="design-detail-content">
+            <div class="design-description">
+                <h2>Descripción del Proyecto</h2>
+                <p>Ilustración digital creada para campaña publicitaria. El estilo combina elementos realistas con
+                    toques de fantasía para crear una narrativa visual única.</p>
+                <p>Se utilizaron técnicas de pintura digital y composición avanzada para lograr el resultado final.</p>
+            </div>
+            <div class="design-images">
+                <img src="https://placehold.co/600x600/0B5E45/F4C2C2?text=Ilustracion" alt="Ilustración">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="designPage5" class="design-detail-page">
+    <div class="design-detail-header">
+        <div class="container">
+            <a href="#" onclick="showMain(); return false;" class="back-btn">← Volver al inicio</a>
+            <h1>Packaging de Producto</h1>
+        </div>
+    </div>
+    <div class="container">
+        <div class="design-detail-content">
+            <div class="design-description">
+                <h2>Descripción del Proyecto</h2>
+                <p>Diseño de packaging para línea de productos premium. El diseño refleja los valores de calidad y
+                    sostenibilidad de la marca.</p>
+                <p>Se desarrolló un sistema modular que permite adaptarse a diferentes tamaños de producto manteniendo
+                    la coherencia visual.</p>
+            </div>
+            <div class="design-images">
+                <img src="https://placehold.co/600x400/0B5E45/F4C2C2?text=Packaging+1" alt="Packaging 1">
+                <img src="https://placehold.co/600x400/0B5E45/F4C2C2?text=Packaging+2" alt="Packaging 2">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="designPage6" class="design-detail-page">
+    <div class="design-detail-header">
+        <div class="container">
+            <a href="#" onclick="showMain(); return false;" class="back-btn">← Volver al inicio</a>
+            <h1>Gráficos para Redes</h1>
+        </div>
+    </div>
+    <div class="container">
+        <div class="design-detail-content">
+            <div class="design-description">
+                <h2>Descripción del Proyecto</h2>
+                <p>Serie de gráficos diseñados para redes sociales. Cada pieza está optimizada para diferentes
+                    plataformas manteniendo la identidad visual de la marca.</p>
+                <p>El diseño prioriza el impacto visual y la legibilidad en dispositivos móviles.</p>
+            </div>
+            <div class="design-images">
+                <img src="https://placehold.co/600x600/0B5E45/F4C2C2?text=Post+1" alt="Social 1">
+                <img src="https://placehold.co/600x600/0B5E45/F4C2C2?text=Post+2" alt="Social 2">
+                <img src="https://placehold.co/600x600/0B5E45/F4C2C2?text=Post+3" alt="Social 3">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="designPage7" class="design-detail-page">
+    <div class="design-detail-header">
+        <div class="container">
+            <a href="#" onclick="showMain(); return false;" class="back-btn">← Volver al inicio</a>
+            <h1>Diseño Web Moderno</h1>
+        </div>
+    </div>
+    <div class="container">
+        <div class="design-detail-content">
+            <div class="design-description">
+                <h2>Descripción del Proyecto</h2>
+                <p>Diseño de sitio web moderno con enfoque en la experiencia de usuario y diseño responsive. El proyecto
+                    incluye wireframes, mockups y prototipo interactivo.</p>
+                <p>Se implementaron las últimas tendencias en diseño web manteniendo la funcionalidad y
+                    accesibilidad.</p>
+            </div>
+            <div class="design-images">
+                <img src="https://placehold.co/800x500/0B5E45/F4C2C2?text=Web+Desktop" alt="Web 1">
+                <img src="https://placehold.co/400x800/0B5E45/F4C2C2?text=Web+Mobile" alt="Web 2">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="designPage8" class="design-detail-page">
+    <div class="design-detail-header">
+        <div class="container">
+            <a href="#" onclick="showMain(); return false;" class="back-btn">← Volver al inicio</a>
+            <h1>Colección de Logos</h1>
+        </div>
+    </div>
+    <div class="container">
+        <div class="design-detail-content">
+            <div class="design-description">
+                <h2>Descripción del Proyecto</h2>
+                <p>Colección de logos diseñados para diferentes clientes y sectores. Cada logo fue desarrollado
+                    siguiendo un proceso de investigación, conceptualización y refinamiento.</p>
+                <p>Los diseños reflejan la identidad única de cada marca mientras mantienen principios de diseño sólidos
+                    y versatilidad de aplicación.</p>
+            </div>
+            <div class="design-images">
+                <img src="https://placehold.co/600x400/0B5E45/F4C2C2?text=Logo+1" alt="Logo 1">
+                <img src="https://placehold.co/600x400/0B5E45/F4C2C2?text=Logo+2" alt="Logo 2">
+                <img src="https://placehold.co/600x400/0B5E45/F4C2C2?text=Logo+3" alt="Logo 3">
+            </div>
+        </div>
+    </div>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>

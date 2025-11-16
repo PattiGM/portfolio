@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Portfolio Creativo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+      }
+
+      :root {
+          --emerald: #0B5E45;
+          --emerald-dark: #084433;
+          --emerald-light: #0D7556;
+          --pink: #F4C2C2;
+          --pink-dark: #E8A8A8;
+          --pink-light: #FFE5E5;
+          --gray-50: #F9FAFB;
+          --gray-100: #F3F4F6;
+          --gray-200: #E5E7EB;
+          --gray-600: #4B5563;
+          --gray-700: #374151;
+          --gray-900: #111827;
+          --white: #FFFFFF;
+      }
+
+      body {
+          font-family: 'Inter', sans-serif;
+          line-height: 1.6;
+          color: var(--gray-900);
+          background: var(--gray-50);
+          min-height: 100vh;
+      }
+
+      .container {
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 0 2rem;
+      }
+
+      /* Cabecera simplificada con degradado verde-rosa, sin botones */
+      .hero {
+          text-align: center;
+          padding: 6rem 2rem 5rem;
+          background: linear-gradient(135deg, var(--emerald) 0%, var(--pink) 100%);
+          color: var(--white);
+          margin-bottom: 4rem;
+      }
+
+      .hero h1 {
+          font-family: 'Playfair Display', serif;
+          font-size: 4rem;
+          font-weight: 900;
+          margin-bottom: 1rem;
+          line-height: 1.1;
+      }
+
+      .hero p {
+          font-size: 1.25rem;
+          opacity: 0.95;
+          max-width: 700px;
+          margin: 0 auto;
+      }
+
+      /* Section Styles */
+      .section {
+          padding: 4rem 0;
+      }
+
+      /* Línea bajo título con color sólido y opacidad */
+      .section-title {
+          font-family: 'Playfair Display', serif;
+          font-size: 2.5rem;
+          font-weight: 900;
+          color: var(--gray-900);
+          margin-bottom: 3rem;
+          text-align: center;
+          position: relative;
+          padding-bottom: 1rem;
+      }
+
+      .section-title::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 100px;
+          height: 4px;
+          background: var(--emerald);
+          opacity: 0.3;
+          border-radius: 2px;
+      }
+
+      /* Video Grid */
+      .video-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+          gap: 2rem;
+          margin-bottom: 3rem;
+      }
+
+      .video-card {
+          background: var(--white);
+          border-radius: 16px;
+          overflow: hidden;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+          transition: all 0.3s ease;
+      }
+
+      .video-card:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 8px 30px rgba(11, 94, 69, 0.15);
+      }
+
+      .video-card iframe {
+          width: 100%;
+          height: 220px;
+          border: none;
+      }
+
+      .video-info {
+          padding: 0.4rem;
+      }
+
+      /*.video-info h3 {*/
+      /*    font-size: 1.125rem;*/
+      /*    font-weight: 700;*/
+      /*    color: var(--gray-900);*/
+      /*    margin-bottom: 0.5rem;*/
+      /*}*/
+
+      /*.video-info p {*/
+      /*    font-size: 0.9375rem;*/
+      /*    color: var(--gray-600);*/
+      /*}*/
+
+      /* Galería de diseños sin fechas, con navegación a páginas individuales */
+      .design-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+          gap: 2rem;
+          margin-bottom: 3rem;
+      }
+
+      .design-card {
+          background: var(--white);
+          border-radius: 16px;
+          overflow: hidden;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+          transition: all 0.3s ease;
+          cursor: pointer;
+      }
+
+      .design-card:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 8px 30px rgba(244, 194, 194, 0.2);
+      }
+
+      .design-card img {
+          width: 100%;
+          height: 240px;
+          object-fit: cover;
+      }
+
+      .design-info {
+          padding: 1.5rem;
+      }
+
+      .design-info h3 {
+          font-size: 1.125rem;
+          font-weight: 700;
+          color: var(--gray-900);
+      }
+
+      /* Página individual de diseño con dos columnas */
+      .design-detail-page {
+          display: none;
+          min-height: 100vh;
+          background: var(--gray-50);
+      }
+
+      .design-detail-page.active {
+          display: block;
+      }
+
+      .design-detail-header {
+          background: linear-gradient(135deg, var(--emerald) 0%, var(--pink) 100%);
+          color: var(--white);
+          padding: 3rem 0;
+          margin-bottom: 3rem;
+      }
+
+      .design-detail-header h1 {
+          font-family: 'Playfair Display', serif;
+          font-size: 3rem;
+          font-weight: 900;
+          margin-bottom: 1rem;
+      }
+
+      .back-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          background: var(--white);
+          color: var(--emerald);
+          padding: 0.75rem 1.5rem;
+          border-radius: 8px;
+          text-decoration: none;
+          font-weight: 600;
+          transition: all 0.3s ease;
+          margin-bottom: 1.5rem;
+      }
+
+      .back-btn:hover {
+          transform: translateX(-5px);
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .design-detail-content {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 3rem;
+          margin-bottom: 4rem;
+      }
+
+      .design-description {
+          background: var(--white);
+          padding: 2.5rem;
+          border-radius: 16px;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .design-description h2 {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: var(--emerald);
+          margin-bottom: 1rem;
+      }
+
+      .design-description p {
+          color: var(--gray-700);
+          line-height: 1.8;
+          margin-bottom: 1rem;
+      }
+
+      .design-images {
+          background: var(--white);
+          padding: 2rem;
+          border-radius: 16px;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .design-images img {
+          width: 100%;
+          border-radius: 8px;
+          margin-bottom: 1rem;
+      }
+
+      /* About & Contact */
+      .about-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+          gap: 2.5rem;
+          margin-bottom: 3rem;
+      }
+
+      .about-card {
+          background: var(--white);
+          padding: 2.5rem;
+          border-radius: 16px;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+          transition: all 0.3s ease;
+      }
+
+      .about-card:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 8px 30px rgba(11, 94, 69, 0.12);
+      }
+
+      .about-card h3 {
+          font-family: 'Playfair Display', serif;
+          font-size: 1.75rem;
+          font-weight: 900;
+          color: var(--emerald);
+          margin-bottom: 1.5rem;
+      }
+
+      .about-card p {
+          color: var(--gray-700);
+          line-height: 1.8;
+          margin-bottom: 1rem;
+      }
+
+      .contact-links {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+      }
+
+      .contact-link {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          color: var(--gray-700);
+          text-decoration: none;
+          padding: 1rem;
+          border-radius: 8px;
+          transition: all 0.3s ease;
+          background: var(--gray-50);
+      }
+
+      .contact-link:hover {
+          background: var(--pink-light);
+          color: var(--emerald);
+          transform: translateX(5px);
+      }
+
+      .contact-icon {
+          width: 24px;
+          height: 24px;
+          color: var(--emerald);
+      }
+
+      /* Tools */
+      .tools-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+          gap: 2rem;
+      }
+
+      .tool-item {
+          background: var(--white);
+          padding: 2rem;
+          border-radius: 16px;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+          transition: all 0.3s ease;
+      }
+
+      .tool-item:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 8px 30px rgba(11, 94, 69, 0.12);
+      }
+
+      .tool-header {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          margin-bottom: 1.5rem;
+      }
+
+      .tool-logo {
+          font-size: 48px;
+          width: 48px;
+          height: 48px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+      }
+
+      .tool-name {
+          font-size: 1.125rem;
+          font-weight: 700;
+          color: var(--gray-900);
+      }
+
+      .progress-bar {
+          width: 100%;
+          height: 8px;
+          background: var(--gray-100);
+          border-radius: 10px;
+          overflow: hidden;
+      }
+
+      .progress-fill {
+          height: 100%;
+          background: var(--emerald);
+          border-radius: 10px;
+          transition: width 1s ease;
+      }
+
+      .progress-text {
+          text-align: right;
+          font-size: 0.875rem;
+          color: var(--emerald);
+          margin-top: 0.5rem;
+          font-weight: 600;
+      }
+
+      /* Formación e idiomas en dos columnas */
+      .education-languages-grid {
+          display: grid;
+          grid-template-columns: 2fr 1fr;
+          gap: 3rem;
+          margin-bottom: 2rem;
+      }
+
+      .education-section {
+          display: flex;
+          flex-direction: column;
+          gap: 2rem;
+      }
+
+      .education-card {
+          background: var(--white);
+          padding: 2rem;
+          border-radius: 16px;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+          border-left: 4px solid var(--emerald);
+          transition: all 0.3s ease;
+      }
+
+      .education-card:hover {
+          transform: translateX(5px);
+          box-shadow: 0 8px 30px rgba(11, 94, 69, 0.12);
+      }
+
+      .education-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: start;
+          margin-bottom: 1rem;
+          flex-wrap: wrap;
+          gap: 1rem;
+      }
+
+      .education-title {
+          font-size: 1.125rem;
+          font-weight: 800;
+          color: var(--gray-900);
+          text-transform: uppercase;
+      }
+
+      .badge {
+          display: inline-block;
+          padding: 0.375rem 1rem;
+          border-radius: 20px;
+          font-size: 0.75rem;
+          font-weight: 700;
+          text-transform: uppercase;
+      }
+
+      .badge-current {
+          background: var(--emerald);
+          color: var(--white);
+      }
+
+      .education-institution {
+          color: var(--gray-600);
+          font-size: 0.9375rem;
+          margin-bottom: 0.25rem;
+      }
+
+      .education-date {
+          color: var(--gray-500);
+          font-size: 0.875rem;
+      }
+
+      .master-details {
+          margin-top: 1.5rem;
+          padding-top: 1.5rem;
+          border-top: 2px solid var(--gray-100);
+          display: none;
+      }
+
+      .master-details.expanded {
+          display: block;
+      }
+
+      .detail-section {
+          margin-bottom: 1.5rem;
+      }
+
+      .detail-section h4 {
+          font-size: 0.875rem;
+          font-weight: 700;
+          color: var(--emerald);
+          margin-bottom: 0.75rem;
+          text-transform: uppercase;
+      }
+
+      .detail-section p {
+          color: var(--gray-700);
+          font-size: 0.875rem;
+          margin-bottom: 0.5rem;
+      }
+
+      .tags {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+      }
+
+      .tag {
+          background: var(--pink-light);
+          color: var(--emerald);
+          padding: 0.375rem 1rem;
+          border-radius: 20px;
+          font-size: 0.75rem;
+          font-weight: 600;
+      }
+
+      .expand-btn {
+          background: var(--gray-50);
+          border: 2px solid var(--gray-200);
+          color: var(--emerald);
+          font-size: 0.875rem;
+          font-weight: 600;
+          cursor: pointer;
+          margin-top: 1rem;
+          padding: 0.75rem 1.25rem;
+          border-radius: 8px;
+          transition: all 0.3s ease;
+      }
+
+      .expand-btn:hover {
+          background: var(--emerald);
+          color: var(--white);
+          border-color: var(--emerald);
+      }
+
+      .languages-section {
+          display: flex;
+          flex-direction: column;
+          gap: 1.5rem;
+      }
+
+      .language-item {
+          background: var(--white);
+          padding: 1.5rem;
+          border-radius: 12px;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+          text-align: center;
+          transition: all 0.3s ease;
+      }
+
+      .language-item:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 8px 30px rgba(244, 194, 194, 0.2);
+      }
+
+      .language-name {
+          font-weight: 700;
+          color: var(--gray-900);
+          margin-bottom: 0.5rem;
+          font-size: 1rem;
+      }
+
+      .language-level {
+          display: inline-block;
+          background: var(--pink);
+          color: var(--white);
+          padding: 0.375rem 1rem;
+          border-radius: 20px;
+          font-size: 0.75rem;
+          font-weight: 700;
+          text-transform: uppercase;
+      }
+
+      /* Buttons */
+      .btn {
+          display: inline-block;
+          padding: 1rem 2.5rem;
+          background: var(--emerald);
+          color: var(--white);
+          border: none;
+          border-radius: 8px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          text-align: center;
+          font-size: 1rem;
+      }
+
+      .btn:hover {
+          background: var(--emerald-dark);
+          transform: translateY(-2px);
+          box-shadow: 0 8px 20px rgba(11, 94, 69, 0.3);
+      }
+
+      .btn-center {
+          display: block;
+          margin: 0 auto;
+      }
+
+      .hidden {
+          display: none;
+      }
+
+      /* Footer con copyright y año */
+      .footer {
+          background: var(--gray-900);
+          color: var(--white);
+          text-align: center;
+          padding: 2rem;
+          margin-top: 4rem;
+      }
+
+      .footer p {
+          opacity: 0.8;
+          font-size: 0.9375rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 968px) {
+          .education-languages-grid {
+              grid-template-columns: 1fr;
+          }
+
+          .design-detail-content {
+              grid-template-columns: 1fr;
+          }
+      }
+
+      @media (max-width: 768px) {
+          .hero {
+              padding: 4rem 1.5rem 3rem;
+          }
+
+          .hero h1 {
+              font-size: 2.5rem;
+          }
+
+          .section-title {
+              font-size: 2rem;
+          }
+
+          .video-grid,
+          .design-grid {
+              grid-template-columns: 1fr;
+          }
+
+          .container {
+              padding: 0 1.5rem;
+          }
+      }
+  </style>
+</head>
+<body>
+<!-- Main Portfolio Page -->
+<div id="mainPage">
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <h1>Mi Portfolio Creativo</h1>
+      <p>Diseño, vídeo y desarrollo web con pasión y creatividad</p>
+    </div>
+  </header>
+
+  <!-- Videos Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Mis Vídeos de YouTube</h2>
+      <div class="video-grid" id="videoGrid">
+        <div class="video-card">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+          <div class="video-info">
+<!--            <h3>Tutorial de Diseño Gráfico</h3>-->
+<!--            <p>Aprende las bases del diseño moderno</p>-->
+          </div>
+        </div>
+        <div class="video-card">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+          <div class="video-info">
+<!--            <h3>Edición de Video Profesional</h3>-->
+<!--            <p>Técnicas avanzadas en Premiere Pro</p>-->
+          </div>
+        </div>
+        <div class="video-card">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+          <div class="video-info">
+<!--            <h3>Animación con After Effects</h3>-->
+<!--            <p>Crea animaciones impactantes</p>-->
+          </div>
+        </div>
+        <div class="video-card">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+          <div class="video-info">
+<!--            <h3>Branding y Identidad Visual</h3>-->
+<!--            <p>Construye marcas memorables</p>-->
+          </div>
+        </div>
+        <div class="video-card hidden" data-more>
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+          <div class="video-info">
+<!--            <h3>Diseño Web Responsive</h3>-->
+<!--            <p>Crea sitios web adaptativos</p>-->
+          </div>
+        </div>
+        <div class="video-card hidden" data-more>
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+          <div class="video-info">
+<!--            <h3>Tipografía Creativa</h3>-->
+<!--            <p>El arte de las letras</p>-->
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-center" id="videoMoreBtn">Ver más vídeos</button>
+    </div>
+  </section>
+
+  <!-- Design Gallery Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Diseños Visuales</h2>
+      <div class="design-grid" id="designGrid">
+        <div class="design-card" onclick="showDesign(1)">
+          <img src="https://placehold.co/300x240/0B5E45/F4C2C2?text=Branding+Moderno" alt="Diseño 1">
+          <div class="design-info">
+            <h3>Branding Moderno</h3>
+          </div>
+        </div>
+        <div class="design-card" onclick="showDesign(2)">
+          <img src="https://placehold.co/300x240/0B5E45/F4C2C2?text=Poster+Creativo" alt="Diseño 2">
+          <div class="design-info">
+            <h3>Poster Creativo</h3>
+          </div>
+        </div>
+        <div class="design-card" onclick="showDesign(3)">
+          <img src="https://placehold.co/300x240/0B5E45/F4C2C2?text=App+Movil" alt="Diseño 3">
+          <div class="design-info">
+            <h3>Interfaz de App Móvil</h3>
+          </div>
+        </div>
+        <div class="design-card" onclick="showDesign(4)">
+          <img src="https://placehold.co/300x240/0B5E45/F4C2C2?text=Ilustracion" alt="Diseño 4">
+          <div class="design-info">
+            <h3>Ilustración Digital</h3>
+          </div>
+        </div>
+        <div class="design-card" onclick="showDesign(5)">
+          <img src="https://placehold.co/300x240/0B5E45/F4C2C2?text=Packaging" alt="Diseño 5">
+          <div class="design-info">
+            <h3>Packaging de Producto</h3>
+          </div>
+        </div>
+        <div class="design-card" onclick="showDesign(6)">
+          <img src="https://placehold.co/300x240/0B5E45/F4C2C2?text=Redes+Sociales" alt="Diseño 6">
+          <div class="design-info">
+            <h3>Gráficos para Redes</h3>
+          </div>
+        </div>
+        <div class="design-card hidden" data-more onclick="showDesign(7)">
+          <img src="https://placehold.co/300x240/0B5E45/F4C2C2?text=Web+Design" alt="Diseño 7">
+          <div class="design-info">
+            <h3>Diseño Web Moderno</h3>
+          </div>
+        </div>
+        <div class="design-card hidden" data-more onclick="showDesign(8)">
+          <img src="https://placehold.co/300x240/0B5E45/F4C2C2?text=Logos" alt="Diseño 8">
+          <div class="design-info">
+            <h3>Colección de Logos</h3>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-center" id="designMoreBtn">Ver más diseños</button>
+    </div>
+  </section>
+
+  <!-- Tools & Skills Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Mis Herramientas</h2>
+      <div class="tools-grid">
+        <div class="tool-item">
+          <div class="tool-header">
+            <div class="tool-logo">🎨</div>
+            <span class="tool-name">Illustrator</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-progress="50"></div>
+          </div>
+          <div class="progress-text">50%</div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-header">
+            <div class="tool-logo">🎬</div>
+            <span class="tool-name">Premiere</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-progress="50"></div>
+          </div>
+          <div class="progress-text">50%</div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-header">
+            <div class="tool-logo">🖼️</div>
+            <span class="tool-name">Photoshop</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-progress="40"></div>
+          </div>
+          <div class="progress-text">40%</div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-header">
+            <div class="tool-logo">📊</div>
+            <span class="tool-name">Microsoft Office</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-progress="40"></div>
+          </div>
+          <div class="progress-text">40%</div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-header">
+            <div class="tool-logo">📄</div>
+            <span class="tool-name">InDesign</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-progress="30"></div>
+          </div>
+          <div class="progress-text">30%</div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-header">
+            <div class="tool-logo">✨</div>
+            <span class="tool-name">After Effects</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-progress="30"></div>
+          </div>
+          <div class="progress-text">30%</div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-header">
+            <div class="tool-logo">🌐</div>
+            <span class="tool-name">HTML</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-progress="10"></div>
+          </div>
+          <div class="progress-text">10%</div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-header">
+            <div class="tool-logo">🎭</div>
+            <span class="tool-name">Canva</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-progress="10"></div>
+          </div>
+          <div class="progress-text">10%</div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-header">
+            <div class="tool-logo">🎨</div>
+            <span class="tool-name">CSS</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-progress="6"></div>
+          </div>
+          <div class="progress-text">6%</div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-header">
+            <div class="tool-logo">⚡</div>
+            <span class="tool-name">JavaScript</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-progress="5"></div>
+          </div>
+          <div class="progress-text">5%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Languages Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Formación e Idiomas</h2>
+
+      <div class="education-languages-grid">
+        <!-- Formación Column -->
+        <div class="education-section">
+          <div class="education-card">
+            <div class="education-header">
+              <div>
+                <h3 class="education-title">Máster en Desarrollo Full Stack Developer</h3>
+              </div>
+              <span class="badge badge-current">Actual</span>
+            </div>
+            <p class="education-institution">The Power (Online)</p>
+            <p class="education-date">Julio 2025 - Presente</p>
+
+            <button class="expand-btn" id="masterExpandBtn">
+              <span id="masterExpandText">Ver detalles del máster ▼</span>
+            </button>
+
+            <div class="master-details" id="masterDetails">
+              <div class="detail-section">
+                <h4>Puntuación Actual</h4>
+                <p>En progreso - Actualizando conforme avanzo en el programa</p>
+              </div>
+
+              <div class="detail-section">
+                <h4>Herramientas Aprendidas</h4>
+                <div class="tags">
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">HTML</span>
+                  <span class="tag">CSS</span>
+                </div>
+              </div>
+
+              <div class="detail-section">
+                <h4>Especialidades del Máster</h4>
+                <div class="tags">
+                  <span class="tag">IA Developer</span>
+                  <span class="tag">Tecnologías Web Avanzadas</span>
+                  <span class="tag">UX Engineer</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="education-card">
+            <div class="education-header">
+              <div>
+                <h3 class="education-title">Técnico Profesional en Diseño con Adobe</h3>
+              </div>
+            </div>
+            <p class="education-institution">Euroinnova Business School (Online)</p>
+            <p class="education-date">Mayo - Junio 2018</p>
+          </div>
+
+          <div class="education-card">
+            <div class="education-header">
+              <div>
+                <h3 class="education-title">Grado en Publicidad y RRPP</h3>
+              </div>
+            </div>
+            <p class="education-institution">Universidad de Alicante</p>
+            <p class="education-date">2012 - 2017</p>
+          </div>
+        </div>
+
+        <!-- Idiomas Column -->
+        <div class="languages-section">
+          <div class="language-item">
+            <div class="language-name">Español</div>
+            <span class="language-level">Nativo</span>
+          </div>
+          <div class="language-item">
+            <div class="language-name">Valenciano</div>
+            <span class="language-level">Básico</span>
+          </div>
+          <div class="language-item">
+            <div class="language-name">Inglés</div>
+            <span class="language-level">Básico</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Contact Section -->
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title">Sobre Mí & Contacto</h2>
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>Quién Soy</h3>
+          <p>Soy un creativo apasionado por el diseño gráfico, la edición de vídeo y el desarrollo web. Con experiencia en publicidad y RRPP, combino creatividad y estrategia para crear contenido visual impactante.</p>
+          <p>Actualmente estoy ampliando mis habilidades en desarrollo Full Stack, fusionando diseño y tecnología para crear experiencias digitales completas.</p>
+        </div>
+        <div class="about-card">
+          <h3>Contacto</h3>
+          <div class="contact-links">
+            <a href="mailto:tu@email.com" class="contact-link">
+              <svg class="contact-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              <span>tu@email.com</span>
+            </a>
+            <a href="https://linkedin.com/in/tu-perfil" class="contact-link" target="_blank">
+              <svg class="contact-icon" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://instagram.com/tu-usuario" class="contact-link" target="_blank">
+              <svg class="contact-icon" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.584.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+              <span>Instagram</span>
+            </a>
+            <a href="https://youtube.com/@tu-canal" class="contact-link" target="_blank">
+              <svg class="contact-icon" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+              </svg>
+              <span>YouTube</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Mi Portfolio Creativo. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- Design Detail Pages -->
+<div id="designPage1" class="design-detail-page">
+  <div class="design-detail-header">
+    <div class="container">
+      <a href="#" onclick="showMain(); return false;" class="back-btn">← Volver al inicio</a>
+      <h1>Branding Moderno</h1>
+    </div>
+  </div>
+  <div class="container">
+    <div class="design-detail-content">
+      <div class="design-description">
+        <h2>Descripción del Proyecto</h2>
+        <p>Este proyecto de branding moderno combina elementos minimalistas con una paleta de colores vibrante. El objetivo era crear una identidad visual que transmitiera innovación y profesionalismo.</p>
+        <p>Se desarrolló un sistema completo de identidad corporativa incluyendo logotipo, tipografía, colores corporativos y aplicaciones en diferentes medios.</p>
+        <p>El resultado es una marca fresca, memorable y versátil que funciona perfectamente tanto en medios digitales como impresos.</p>
+      </div>
+      <div class="design-images">
+        <img src="https://placehold.co/600x400/0B5E45/F4C2C2?text=Branding+Principal" alt="Branding 1">
+        <img src="https://placehold.co/600x400/0B5E45/F4C2C2?text=Aplicaciones" alt="Branding 2">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="designPage2" class="design-detail-page">
+  <div class="design-detail-header">
+    <div class="container">
+      <a href="#" onclick="showMain(); return false;" class="back-btn">← Volver al inicio</a>
+      <h1>Poster Creativo</h1>
+    </div>
+  </div>
+  <div class="container">
+    <div class="design-detail-content">
+      <div class="design-description">
+        <h2>Descripción del Proyecto</h2>
+        <p>Diseño de poster creativo para evento cultural. La composición juega con formas geométricas y tipografía experimental para crear un impacto visual fuerte.</p>
+        <p>Se utilizaron técnicas de diseño moderno combinando elementos digitales y texturas orgánicas para lograr un equilibrio entre lo contemporáneo y lo artesanal.</p>
+      </div>
+      <div class="design-images">
+        <img src="https://placehold.co/600x800/0B5E45/F4C2C2?text=Poster+Final" alt="Poster">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="designPage3" class="design-detail-page">
+  <div class="design-detail-header">
+    <div class="container">
+      <a href="#" onclick="showMain(); return false;" class="back-btn">← Volver al inicio</a>
+      <h1>Interfaz de App Móvil</h1>
+    </div>
+  </div>
+  <div class="container">
+    <div class="design-detail-content">
+      <div class="design-description">
+        <h2>Descripción del Proyecto</h2>
+        <p>Diseño de interfaz para aplicación móvil enfocada en la experiencia de usuario. Se priorizó la usabilidad y la navegación intuitiva.</p>
+        <p>El diseño incluye pantallas principales, flujos de usuario y sistema de componentes reutilizables siguiendo las mejores prácticas de UI/UX.</p>
+      </div>
+      <div class="design-images">
+        <img src="https://placehold.co/400x800/0B5E45/F4C2C2?text=Pantalla+1" alt="App 1">
+        <img src="https://placehold.co/400x800/0B5E45/F4C2C2?text=Pantalla+2" alt="App 2">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="designPage4" class="design-detail-page">
+  <div class="design-detail-header">
+    <div class="container">
+      <a href="#" onclick="showMain(); return false;" class="back-btn">← Volver al inicio</a>
+      <h1>Ilustración Digital</h1>
+    </div>
+  </div>
+  <div class="container">
+    <div class="design-detail-content">
+      <div class="design-description">
+        <h2>Descripción del Proyecto</h2>
+        <p>Ilustración digital creada para campaña publicitaria. El estilo combina elementos realistas con toques de fantasía para crear una narrativa visual única.</p>
+        <p>Se utilizaron técnicas de pintura digital y composición avanzada para lograr el resultado final.</p>
+      </div>
+      <div class="design-images">
+        <img src="https://placehold.co/600x600/0B5E45/F4C2C2?text=Ilustracion" alt="Ilustración">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="designPage5" class="design-detail-page">
+  <div class="design-detail-header">
+    <div class="container">
+      <a href="#" onclick="showMain(); return false;" class="back-btn">← Volver al inicio</a>
+      <h1>Packaging de Producto</h1>
+    </div>
+  </div>
+  <div class="container">
+    <div class="design-detail-content">
+      <div class="design-description">
+        <h2>Descripción del Proyecto</h2>
+        <p>Diseño de packaging para línea de productos premium. El diseño refleja los valores de calidad y sostenibilidad de la marca.</p>
+        <p>Se desarrolló un sistema modular que permite adaptarse a diferentes tamaños de producto manteniendo la coherencia visual.</p>
+      </div>
+      <div class="design-images">
+        <img src="https://placehold.co/600x400/0B5E45/F4C2C2?text=Packaging+1" alt="Packaging 1">
+        <img src="https://placehold.co/600x400/0B5E45/F4C2C2?text=Packaging+2" alt="Packaging 2">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="designPage6" class="design-detail-page">
+  <div class="design-detail-header">
+    <div class="container">
+      <a href="#" onclick="showMain(); return false;" class="back-btn">← Volver al inicio</a>
+      <h1>Gráficos para Redes</h1>
+    </div>
+  </div>
+  <div class="container">
+    <div class="design-detail-content">
+      <div class="design-description">
+        <h2>Descripción del Proyecto</h2>
+        <p>Serie de gráficos diseñados para redes sociales. Cada pieza está optimizada para diferentes plataformas manteniendo la identidad visual de la marca.</p>
+        <p>El diseño prioriza el impacto visual y la legibilidad en dispositivos móviles.</p>
+      </div>
+      <div class="design-images">
+        <img src="https://placehold.co/600x600/0B5E45/F4C2C2?text=Post+1" alt="Social 1">
+        <img src="https://placehold.co/600x600/0B5E45/F4C2C2?text=Post+2" alt="Social 2">
+        <img src="https://placehold.co/600x600/0B5E45/F4C2C2?text=Post+3" alt="Social 3">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="designPage7" class="design-detail-page">
+  <div class="design-detail-header">
+    <div class="container">
+      <a href="#" onclick="showMain(); return false;" class="back-btn">← Volver al inicio</a>
+      <h1>Diseño Web Moderno</h1>
+    </div>
+  </div>
+  <div class="container">
+    <div class="design-detail-content">
+      <div class="design-description">
+        <h2>Descripción del Proyecto</h2>
+        <p>Diseño de sitio web moderno con enfoque en la experiencia de usuario y diseño responsive. El proyecto incluye wireframes, mockups y prototipo interactivo.</p>
+        <p>Se implementaron las últimas tendencias en diseño web manteniendo la funcionalidad y accesibilidad.</p>
+      </div>
+      <div class="design-images">
+        <img src="https://placehold.co/800x500/0B5E45/F4C2C2?text=Web+Desktop" alt="Web 1">
+        <img src="https://placehold.co/400x800/0B5E45/F4C2C2?text=Web+Mobile" alt="Web 2">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="designPage8" class="design-detail-page">
+  <div class="design-detail-header">
+    <div class="container">
+      <a href="#" onclick="showMain(); return false;" class="back-btn">← Volver al inicio</a>
+      <h1>Colección de Logos</h1>
+    </div>
+  </div>
+  <div class="container">
+    <div class="design-detail-content">
+      <div class="design-description">
+        <h2>Descripción del Proyecto</h2>
+        <p>Colección de logos diseñados para diferentes clientes y sectores. Cada logo fue desarrollado siguiendo un proceso de investigación, conceptualización y refinamiento.</p>
+        <p>Los diseños reflejan la identidad única de cada marca mientras mantienen principios de diseño sólidos y versatilidad de aplicación.</p>
+      </div>
+      <div class="design-images">
+        <img src="https://placehold.co/600x400/0B5E45/F4C2C2?text=Logo+1" alt="Logo 1">
+        <img src="https://placehold.co/600x400/0B5E45/F4C2C2?text=Logo+2" alt="Logo 2">
+        <img src="https://placehold.co/600x400/0B5E45/F4C2C2?text=Logo+3" alt="Logo 3">
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+    // Animate progress bars on load
+    window.addEventListener('load', () => {
+        const progressBars = document.querySelectorAll('.progress-fill');
+        progressBars.forEach(bar => {
+            const progress = bar.getAttribute('data-progress');
+            setTimeout(() => {
+                bar.style.width = progress + '%';
+            }, 100);
+        });
+    });
+
+    // Video "Ver más" functionality
+    const videoMoreBtn = document.getElementById('videoMoreBtn');
+    const videoCards = document.querySelectorAll('.video-card[data-more]');
+    let videosExpanded = false;
+
+    videoMoreBtn.addEventListener('click', () => {
+        videosExpanded = !videosExpanded;
+        videoCards.forEach(card => {
+            card.classList.toggle('hidden');
+        });
+        videoMoreBtn.textContent = videosExpanded ? 'Ver menos vídeos' : 'Ver más vídeos';
+    });
+
+    // Design "Ver más" functionality
+    const designMoreBtn = document.getElementById('designMoreBtn');
+    const designCards = document.querySelectorAll('.design-card[data-more]');
+    let designsExpanded = false;
+
+    designMoreBtn.addEventListener('click', () => {
+        designsExpanded = !designsExpanded;
+        designCards.forEach(card => {
+            card.classList.toggle('hidden');
+        });
+        designMoreBtn.textContent = designsExpanded ? 'Ver menos diseños' : 'Ver más diseños';
+    });
+
+    // Master details expand/collapse
+    const masterExpandBtn = document.getElementById('masterExpandBtn');
+    const masterDetails = document.getElementById('masterDetails');
+    const masterExpandText = document.getElementById('masterExpandText');
+    let masterExpanded = false;
+
+    masterExpandBtn.addEventListener('click', () => {
+        masterExpanded = !masterExpanded;
+        masterDetails.classList.toggle('expanded');
+        masterExpandText.textContent = masterExpanded ? 'Ocultar detalles ▲' : 'Ver detalles del máster ▼';
+    });
+
+    // Design detail navigation
+    function showDesign(id) {
+        document.getElementById('mainPage').style.display = 'none';
+        document.getElementById('designPage' + id).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function showMain() {
+        document.querySelectorAll('.design-detail-page').forEach(page => {
+            page.classList.remove('active');
+        });
+        document.getElementById('mainPage').style.display = 'block';
+        window.scrollTo(0, 0);
+    }
+</script>
+</body>
+</html>
